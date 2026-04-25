@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body { @apply h-full; }
+  body {
+    @apply bg-ink-50 text-ink-800 font-sans antialiased;
+    font-feature-settings: "ss01", "tnum";
+  }
+  ::selection { @apply bg-brand-100 text-brand-900; }
+}
+
+@layer components {
+  .erp-shell {
+    @apply grid h-screen w-screen overflow-hidden;
+    grid-template-columns: 220px 1fr;
+    grid-template-rows: 64px 1fr;
+    grid-template-areas:
+      "sidebar topbar"
+      "sidebar main";
+  }
+  .erp-sidebar { grid-area: sidebar; }
+  .erp-topbar  { grid-area: topbar;  }
+  .erp-main    { grid-area: main; @apply overflow-y-auto; }
+
+  .pill {
+    @apply inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-semibold;
+  }
+  .pill-hold     { @apply pill border-amber-300 text-amber-600 bg-amber-50; }
+  .pill-active   { @apply pill border-emerald-300 text-emerald-600 bg-emerald-50; }
+  .pill-progress { @apply pill border-brand-300 text-brand-600 bg-brand-50; }
+  .pill-neutral  { @apply pill border-ink-200 text-ink-600 bg-ink-50; }
+  .pill-danger   { @apply pill border-red-300 text-red-600 bg-red-50; }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-2 text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary  { @apply btn bg-brand-600 text-white hover:bg-brand-700; }
+  .btn-ghost    { @apply btn bg-white text-ink-700 border border-ink-200 hover:bg-ink-50; }
+  .btn-danger   { @apply btn bg-red-600 text-white hover:bg-red-700; }
+
+  .card {
+    @apply bg-white border border-ink-100 rounded-xl shadow-card;
+  }
+
+  .input {
+    @apply w-full rounded-md border border-ink-200 bg-white px-3 py-2 text-sm placeholder:text-ink-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500;
+  }
+}
